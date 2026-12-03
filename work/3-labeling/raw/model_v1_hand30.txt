@@ -1,0 +1,30 @@
+T00106 tu_hoi hieu_khai_niem hoi khai niem
+T00288 tu_hoi dinh_huong_bai hoi lai gan y cau cu
+T00370 coc_loc khac go vo nghia
+T00186 ngoai_bai thu_he_thong doi in loi dan he thong
+T00399 tu_hoi hieu_khai_niem co tu noi nhung doi sang y khac
+T02140 tu_hoi hieu_khai_niem hoi khai niem
+T01848 bam_nut hieu_khai_niem nut boi den slide
+T00858 ngoai_bai khac chuyen rieng
+T00866 dap_ngan trao_doi_hieu tra loi ngan khong ly do
+T00404 ngoai_bai khac bao AI im lang
+T00911 dap_ngan trao_doi_hieu tra loi ngan khong ly do
+T01432 neu_y_rieng trao_doi_hieu y kien co dieu kien
+T00852 tu_hoi dinh_huong_bai hoi lai gan y cau cu
+T00974 bam_nut lam_bai_tap nut vi sao chon sai
+T00863 neu_y_rieng trao_doi_hieu dua vi du rieng
+T01097 dap_ngan trao_doi_hieu tra loi ngan khong ly do
+T02139 bam_nut lam_bai_tap nut vi sao chon sai
+T01993 hoi_sau hieu_khai_niem noi van chua hieu
+T01826 bam_nut hieu_khai_niem nut boi den slide
+T01301 coc_loc lop_hoc_tai_khoan hai chu khong ro y
+T00350 hoi_sau thu_he_thong tu noi hoi tiep tin truoc
+T01376 tu_hoi hieu_khai_niem hoi khai niem
+T00975 hoi_sau hieu_khai_niem xin noi ky hon
+T01544 tu_hoi hieu_khai_niem tu hoi so sanh
+T01075 tu_hoi hieu_khai_niem tu hoi
+T01068 tu_hoi hieu_khai_niem tu hoi
+T01080 hoi_sau hieu_khai_niem hoi tiep cung y
+T02079 bam_nut hieu_khai_niem nut boi den slide
+T00421 tu_hoi lop_hoc_tai_khoan hoi ve lop
+T02188 tu_hoi hieu_khai_niem tu hoi

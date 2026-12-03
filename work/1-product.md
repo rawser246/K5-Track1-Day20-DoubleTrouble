@@ -1,28 +1,44 @@
 # Chặng 1 · Hiểu sản phẩm
 
+> Số trong file này tính bằng `work/analysis/metrics.py` (đã lọc tài khoản ở N1, xem Chặng 2). Các ô ghi **[CẦN ĐIỀN]** là phần chỉ người dùng thử app mới làm được (đăng nhập bằng tài khoản Preclass của từng bạn, chụp màn hình).
+
 ## Bản đồ dấu vết (Bước 1)
 
 | Bước bạn làm | File và sự kiện | Cột quan trọng | Dấu vết này nói được gì, không nói được gì |
 |---|---|---|---|
-| | | | |
+| Đăng nhập, vào **Lớp học AI** | `02_app_sessions`: `logged_in`, `session_started`, `view_opened` (`man_hinh = classroom`) | `thoi_diem_vn`, `thiet_bi`, `man_hinh` | Nói được: người đó có vào app, lúc nào, bằng máy gì, mở màn nào. **Không nói được**: phiên kéo dài bao lâu (gần như không có `logged_out`: 51 / 5.560 dòng). Mở app 1 lần rồi để tab cả tuần vẫn chỉ là 1 `session_started` → đếm phiên sẽ **đếm thiếu** việc quay lại (40,4% người học có số ngày học > số phiên, 16 người có hành vi học mà 0 phiên). |
+| Mở một module, xem video ≥ 3 phút | `04_video_events`: `video_opened` → nhiều `video_segments_flushed` → (`video_ended`) | `mo_tu_giay`, `cac_doan_da_xem`, `ly_do_ghi` (pause/hidden/unmount/ended), `toc_do_phat` | Nói được: đoạn giây nào **đã được trình phát chạy**. **Không nói được**: người học có nhìn màn hình không (`ly_do_ghi = hidden` chiếm 18.197 / 29.373 lần gửi: video chạy khi tab bị ẩn vẫn được ghi là "đã phát"). **Có thể nói sai**: kiểm tay thấy tua lướt cũng sinh đoạn "đã phát" (vd. 160 giây video ghi trong 33 giây đồng hồ), và `video_ended` sinh ra khi tua tới cuối (61 cặp người×video có `video_ended` nhưng phát thật < 50%). 40% cặp người×video có `video_opened` mà **không có giây nào được phát**. |
+| Trả lời câu hỏi bật lên giữa video | **Không có sự kiện trả lời câu hỏi.** Chỉ có dấu vết gián tiếp: `04` `video_seeked.tua_qua_cau_hoi = 1` (tua vượt câu hỏi), và `05.dang_lam_bai` (`chua_lam`, `da_lam`…) khi người học nhắn AI lúc đang làm câu hỏi; nút "Vì sao mình chọn sai câu này?" (`05`) chỉ xuất hiện khi trả lời **sai** | `tua_qua_cau_hoi`, `dang_lam_bai`, `lan_hoi_thu_ve_cung_cau` | **Không nói được** người học trả lời đúng hay sai, chọn đáp án nào → đây là dấu vết thiếu quan trọng nhất cho câu hỏi "có hiểu bài không". Chỉ biết được một phần các lần trả lời **sai** (khi người học bấm nút hỏi lý do). |
+| Hỏi trợ giảng Snoop một câu | `05_tutor_chat` (`kenh = video_question`, `kieu = question`) | `cau_hoc_vien_viet`, `cau_ai_tra_loi`, `video`, `vi_tri_trong_video_giay`, `do_tre_ms` | Nói được: hỏi gì, ở giây nào của bài, AI trả lời gì, mất bao lâu. **Không nói được**: câu trả lời có giúp hiểu không (không có nút 👍/👎, không có "đã hiểu"). **Có thể nói sai**: cột `video` là tên bản lời giảng, không nối thẳng được với file 04 (chỉ nối theo `ngay_hoc`). |
+| Đợi bạn học AI lên tiếng rồi trả lời | `06_ai_classmate_messages` (lời AI hiện ra) + `05` (`kenh = video_discussion_reply`, `kieu = reply`) | `06.loi_ai_ma`, `05.dang_tra_loi_loi_ai_ma`, `loi_ai_dang_duoc_tra_loi` | Nói được: bạn học AI nào nói, ở giây nào, người học có đáp lại không. `06` ghi **mỗi lần lời hiện ra** (xem lại đoạn đó thì lời hiện lại) → đếm `06` là đếm lượt hiện, không phải số lời khác nhau. Chỉ 6,8% người hoạt động từng trả lời bạn học AI. |
+| Bôi đen câu gợi ý trên slide, bấm hỏi | `05`: câu tự điền dạng *"giải thích giúp mình đoạn này trong bài giảng: …"* | `cau_hoc_vien_viet` (tiền tố cố định) | Nói được: người học có bấm. **Không có cột** đánh dấu tin do nút sinh ra → phải nhận bằng tiền tố. **Có thể nói sai**: người học gõ/dán lại nguyên câu gợi ý (không qua nút) trông giống "tự hỏi" — nhóm dò được **134 tin** như vậy (8% tin "không phải nút"). |
+| Mở tab **Sổ hiểu bài**, viết 1 ý, nhờ Snoop nhận xét | `08_notebook_events`: `so_hieu_bai_opened` → `so_hieu_bai_reviewed` (→ `closed`); `07_notebook_entries` lưu bản viết cuối | `08.so_y_da_viet`, `lan_nho_nhan_xet`, `so_giay`; `07.hoc_vien_viet`, `snoop_nhan_xet`, `so_lan_nho_nhan_xet` | Nói được: mở sổ, viết, nhờ nhận xét mấy lần, Snoop chỉ ra chỗ nào đúng/sai. **Không nói được**: các bản nháp trước (07 chỉ giữ bản cuối) và người học có sửa đúng theo nhận xét không. `so_hieu_bai_closed` chỉ 19 dòng / 485 lần mở → `so_giay` (thời gian mở sổ) gần như không dùng được. |
 
-**Câu hỏi Snoop và câu trả lời** (ảnh chụp): ![](./img/snoop-1.png)
+**Câu hỏi Snoop và câu trả lời** (ảnh chụp): ![](./img/snoop-1.png) — **[CẦN ĐIỀN: mỗi bạn tự chụp trên app, lưu vào `work/img/snoop-1.png`, `snoop-2.png`]**
 
-Câu trả lời đó có giúp bạn hiểu không, vì sao:
+Câu trả lời đó có giúp bạn hiểu không, vì sao: **[CẦN ĐIỀN sau khi dùng thử]**
+
+> Gợi ý khi dùng thử (từ việc đọc log): thử hỏi một câu **khác chủ đề** ngay sau khi làm một câu hỏi bật lên. Trong log, 14 tin tự viết lúc `dang_lam_bai = da_lam` được Snoop trả lời bằng câu nhận xét đáp án quiz ("Bạn chọn A là đúng rồi…"); đọc lại thì ít nhất 5 tin trong đó hỏi chuyện **khác** câu quiz (T00991, T01707, T01877, T01725, T01728). Xem app hiện tại còn lỗi này không.
 
 ## Core Action Card (Bước 2)
 
-**Core job của người học:**
+**Core job của người học:** trước buổi lớp, *nắm được ý chính của bài hôm đó đủ để theo kịp và tham gia buổi lớp* (biết bài nói gì, tự giải thích lại được, không bị "mất gốc" khi giảng viên đi tiếp). Nếu mai Preclass biến mất, họ mất một chỗ học trước có người giải đáp ngay, và mất cách tự kiểm tra "mình đã hiểu chưa" trước giờ lên lớp.
 
 | | Core action (ai · làm gì · với cái gì · thế nào là xong) | Core value event | Vì sao không phải chỉ là thao tác |
 |---|---|---|---|
-| Cả Preclass | | | |
-| Xem video | | | |
-| Trợ giảng AI | | | |
-| Sổ hiểu bài | | | |
+| Cả Preclass | **Người học** · *chuẩn bị trọn* · **một ngày học (bài) của khoá trước buổi lớp** · xong khi đã xem hết (≥90% phát thật) ít nhất ½ số video của ngày học đó **và** có một hành động tự xử lý nội dung (hỏi/trả lời AI về bài, hoặc viết một ý vào sổ) | "Bài N đã được chuẩn bị trọn" — trạng thái ghi được theo cặp người × ngày học (dùng làm North Star) | "Mở app", "mở video" là output: 1.995 cặp người×video mở ra mà không phát giây nào. Chỉ khi nội dung thật sự được xem và được xử lý lại thì mới tiến gần tới "hiểu". |
+| Xem video | **Người học** · xem · **một video bài giảng** · xong khi phần video **đã phát thật** (hợp các đoạn, không tính trùng, bỏ lượt tua lướt) ≥ 90% độ dài | Video được xem hết (cặp người × video đạt ngưỡng) | `video_opened` hay `video_ended` không đủ: `ended` sinh ra cả khi tua tới cuối; phát trong tab ẩn cũng được ghi. Xem hết vẫn chỉ là **điều kiện cần** của hiểu. |
+| Trợ giảng AI | **Người học** · *tự đặt câu hỏi hoặc tự nêu cách hiểu* · **về đoạn bài đang học, với Snoop hoặc bạn học AI** · xong khi lượt trao đổi đó **khép lại mà người học không phải hỏi lại cùng ý** (không có "vẫn chưa hiểu", không lặp câu) hoặc người học **tự nêu lại được ý** (nhãn `neu_y_rieng`) | Một lượt hỏi đáp "đóng" được: người học nêu lại/áp dụng được ý, hoặc chuyển sang ý mới mà không hỏi lại | "Nhắn AI" là output, và **AI đã trả lời ≠ xong việc**: nhiều tin là bấm nút (33% mẫu), chào hỏi, thử phá; số tin tăng có khi vì AI trả lời sai ý khiến người học phải hỏi lại 3–4 lần (T01725–T01728). Data **không có** dấu vết "đã hiểu" → phải suy từ việc có hỏi lại hay không. |
+| Sổ hiểu bài | **Người học** · viết lại bằng lời mình · **một ý chính của bài** · xong khi đã nhờ Snoop nhận xét và **viết lại sau nhận xét** (hoặc nhận xét không còn chỗ cần sửa) | Một ý chính được người học tự giải thích lại và được xác nhận / sửa (`07.so_lan_nho_nhan_xet ≥ 2` hoặc nhận xét không còn phần sửa) | Mở tab sổ (`so_hieu_bai_opened`) là thao tác: 113 người mở nhưng chỉ 25 người viết. Giá trị nằm ở lúc Snoop chỉ ra chỗ hiểu sai và người học sửa (13% bản viết bị chỉ ra hiểu sai). |
 
 ## Kết luận nhịp (Bước 3)
 
-> Với người học Preclass, core action … thường xảy ra …, vì …. Vì vậy nhịp đo hợp là …, không phải ….
+> Với người học Preclass, core action **"chuẩn bị trọn một ngày học"** thường xảy ra **theo đợt, dồn vào 1–2 ngày quanh lúc lớp học tới bài đó (khoảng 2–3 bài mỗi tuần), nhiều nhất vào thứ Hai, vào buổi sáng 9–10h và đêm 22h–1h**, vì **Preclass là app học *trước* buổi lớp theo lịch khoá: người học chỉ cần bài N khi buổi lớp N sắp diễn ra, xong bài thì không có lý do mở lại**. Vì vậy nhịp đo hợp là **theo tuần học (tuần lịch, bắt đầu thứ Hai) — hỏi "tuần này người học có chuẩn bị bài của tuần không"**, không phải **DAU / theo ngày** (một người học tốt chỉ vào 1–2 ngày/tuần sẽ bị DAU coi là "rời bỏ" 5 ngày còn lại).
 
-**Quan sát từ `02_app_sessions.csv`:**
+**Quan sát từ `02_app_sessions.csv` và `04_video_events.csv`** (người hoạt động sau lọc, 07/10–30/11):
+
+- **Người học vào theo đợt, không rải đều.** Số người có hành vi học mỗi ngày nhảy vọt vào đúng những ngày mở bài: 13–15/10 (20 → 48 → 25 người, đợt K4 học ngày 26–27), rồi từ thứ Hai 09/11 (172 người) – 10/11 (188), giảm dần trong tuần, bật lại thứ Hai 16/11 (121) và thứ Sáu 27/11 (116). Giữa các đợt chỉ 1–4 người/ngày.
+- **Trong một tuần hoạt động, trung vị là 1 ngày** (611 lần người×tuần có 1 ngày, 251 lần có 2 ngày, chỉ 3 lần có đủ 7 ngày). Thứ Hai đông nhất (425 người×ngày) gấp 2,5 lần Chủ nhật (166).
+- **Nội dung ngày học N được xem dồn trong vài ngày.** Trung vị thời điểm mở video: ngày 1–3 ≈ 12/11, ngày 6 ≈ 13/11, ngày 8 ≈ 16/11, ngày 9 ≈ 17/11, ngày 11 ≈ 21/11, ngày 12–13 ≈ 24/11, ngày 14–15 ≈ 27/11 → mỗi tuần lớp đi 2–4 ngày học. Sau tuần của bài đó, bài cũ hầu như không được mở lại (đuôi tới 30/11 là người học chậm bắt kịp).
+- **Giờ:** đỉnh 9h sáng (6.802 dấu vết video, gần gấp đôi giờ khác) và cụm 22h–1h → học trước giờ lớp buổi sáng hoặc tối hôm trước.
+- **Khớp với đoán ban đầu?** Gần khớp: nhóm đoán nhịp theo buổi học; data cho thấy rõ hơn là *theo đợt tuần* và có **hai đợt học viên khác nhau** (K4: 3A/3B, hoạt động tháng 9–10, phần lớn trước khi file 04 bắt đầu ghi; AI20K Level 3-4: tạo tài khoản 05/11, học từ 09/11). Điều này ảnh hưởng trực tiếp tới cách chọn khoảng thời gian ở ngã rẽ N2.
