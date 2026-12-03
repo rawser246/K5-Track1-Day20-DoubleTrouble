@@ -26,8 +26,6 @@ Câu trả lời đó có giúp bạn hiểu không, vì sao:
 - **Người 2** ("Chatbot chăm sóc khách hàng cho shop online nên dùng Workflow hay Agent?"): **có giúp.** Snoop không chỉ nhắc lại slide mà áp dụng vào tình huống mới: chọn Workflow, vì đầu vào đa dạng nên cần AI đọc hiểu nhưng đường đi (phân loại → tra cứu → trả lời) vẫn vẽ sẵn được; chỉ cần Agent khi tình huống đổi liên tục. Có nối lại với ý chính của bài ("chọn mức tối giản nhất đủ giải bài toán").
 - **Điểm chung, liên quan tới đo lường:** cả hai lần Snoop đều **không hỏi ngược lại** để kiểm người học đã hiểu chưa, và giao diện **không có nút "đã hiểu" hay 👍/👎**. Log chỉ biết là AI đã trả lời, không biết câu trả lời có giúp hiểu hay không, nên ta không đo được outcome "hiểu bài" (xem phần tracking còn thiếu ở Chặng 4).
 
-> Gợi ý khi dùng thử (từ việc đọc log): thử hỏi một câu **khác chủ đề** ngay sau khi làm một câu hỏi bật lên. Trong log, 14 tin tự viết lúc `dang_lam_bai = da_lam` được Snoop trả lời bằng câu nhận xét đáp án quiz ("Bạn chọn A là đúng rồi…"); đọc lại thì ít nhất 5 tin trong đó hỏi chuyện **khác** câu quiz (T00991, T01707, T01877, T01725, T01728). Xem app hiện tại còn lỗi này không.
-
 ## Core Action Card (Bước 2)
 
 **Core job của người học:** trước buổi lớp, *nắm được ý chính của bài hôm đó đủ để theo kịp và tham gia buổi lớp* (biết bài nói gì, tự giải thích lại được, không bị "mất gốc" khi giảng viên đi tiếp). Nếu mai Preclass biến mất, họ mất một chỗ học trước có người giải đáp ngay, và mất cách tự kiểm tra "mình đã hiểu chưa" trước giờ lên lớp.
