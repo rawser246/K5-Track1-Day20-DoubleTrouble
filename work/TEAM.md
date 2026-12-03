@@ -3,7 +3,7 @@
 | | Họ tên | GitHub |
 |---|---|---|
 | Người 1 | Đoàn Công Hải (2A202603739) | rawser246 |
-| Người 2 | Bùi Văn Lâm (2A202603400) | **[CẦN ĐIỀN]** |
+| Người 2 | Bùi Văn Lâm (2A202603400) | lam-bui-tech |
 
 ## Ai làm phần nào
 

@@ -1,6 +1,6 @@
 # Chặng 1 · Hiểu sản phẩm
 
-> Số trong file này tính bằng `work/analysis/metrics.py` (đã lọc tài khoản ở N1, xem Chặng 2). Các ô ghi **[CẦN ĐIỀN]** là phần chỉ người dùng thử app mới làm được (đăng nhập bằng tài khoản Preclass của từng bạn, chụp màn hình).
+> Số trong file này tính bằng `work/analysis/metrics.py` (đã lọc tài khoản ở N1, xem Chặng 2).
 
 ## Bản đồ dấu vết (Bước 1)
 
@@ -14,9 +14,17 @@
 | Bôi đen câu gợi ý trên slide, bấm hỏi | `05`: câu tự điền dạng *"giải thích giúp mình đoạn này trong bài giảng: …"* | `cau_hoc_vien_viet` (tiền tố cố định) | Nói được: người học có bấm. **Không có cột** đánh dấu tin do nút sinh ra → phải nhận bằng tiền tố. **Có thể nói sai**: người học gõ/dán lại nguyên câu gợi ý (không qua nút) trông giống "tự hỏi" — nhóm dò được **134 tin** như vậy (8% tin "không phải nút"). |
 | Mở tab **Sổ hiểu bài**, viết 1 ý, nhờ Snoop nhận xét | `08_notebook_events`: `so_hieu_bai_opened` → `so_hieu_bai_reviewed` (→ `closed`); `07_notebook_entries` lưu bản viết cuối | `08.so_y_da_viet`, `lan_nho_nhan_xet`, `so_giay`; `07.hoc_vien_viet`, `snoop_nhan_xet`, `so_lan_nho_nhan_xet` | Nói được: mở sổ, viết, nhờ nhận xét mấy lần, Snoop chỉ ra chỗ nào đúng/sai. **Không nói được**: các bản nháp trước (07 chỉ giữ bản cuối) và người học có sửa đúng theo nhận xét không. `so_hieu_bai_closed` chỉ 19 dòng / 485 lần mở → `so_giay` (thời gian mở sổ) gần như không dùng được. |
 
-**Câu hỏi Snoop và câu trả lời** (ảnh chụp): ![](./img/snoop-1.png) — **[CẦN ĐIỀN: mỗi bạn tự chụp trên app, lưu vào `work/img/snoop-1.png`, `snoop-2.png`]**
+**Câu hỏi Snoop và câu trả lời** (ảnh chụp trên app, 03/12/2026, bài Phần 4 · Rule / Workflow / Agent):
 
-Câu trả lời đó có giúp bạn hiểu không, vì sao: **[CẦN ĐIỀN sau khi dùng thử]**
+| Người 1 · câu hỏi nhắc lại kiến thức | Người 2 · câu hỏi áp dụng vào tình huống mới |
+|---|---|
+| ![Người 1 hỏi Snoop](./img/snoop-1.png) | ![Người 2 hỏi Snoop](./img/snoop-2.png) |
+
+Câu trả lời đó có giúp bạn hiểu không, vì sao:
+
+- **Người 1** ("Đoạn này khác gì với cách làm ở bài trước?"): **có giúp.** Snoop tách đúng chỗ khác (bài trước: *có cần AI không*; đoạn này: *cần thì chọn mức nào*) và chốt một câu dễ nhớ: Workflow thì người vẽ đường, Agent thì model tự chọn đường. Nhưng 7 mốc "Trong bài giảng ở" thì 6 mốc dồn trong 45 giây đầu Phần 4 → nhiều mốc mà không rõ nên bấm mốc nào.
+- **Người 2** ("Chatbot chăm sóc khách hàng cho shop online nên dùng Workflow hay Agent?"): **có giúp.** Snoop không chỉ nhắc lại slide mà áp dụng vào tình huống mới: chọn Workflow, vì đầu vào đa dạng nên cần AI đọc hiểu nhưng đường đi (phân loại → tra cứu → trả lời) vẫn vẽ sẵn được; chỉ cần Agent khi tình huống đổi liên tục. Có nối lại với ý chính của bài ("chọn mức tối giản nhất đủ giải bài toán").
+- **Điểm chung, liên quan tới đo lường:** cả hai lần Snoop đều **không hỏi ngược lại** để kiểm người học đã hiểu chưa, và giao diện **không có nút "đã hiểu" hay 👍/👎**. Log chỉ biết là AI đã trả lời, không biết câu trả lời có giúp hiểu hay không, nên ta không đo được outcome "hiểu bài" (xem phần tracking còn thiếu ở Chặng 4).
 
 > Gợi ý khi dùng thử (từ việc đọc log): thử hỏi một câu **khác chủ đề** ngay sau khi làm một câu hỏi bật lên. Trong log, 14 tin tự viết lúc `dang_lam_bai = da_lam` được Snoop trả lời bằng câu nhận xét đáp án quiz ("Bạn chọn A là đúng rồi…"); đọc lại thì ít nhất 5 tin trong đó hỏi chuyện **khác** câu quiz (T00991, T01707, T01877, T01725, T01728). Xem app hiện tại còn lỗi này không.
 

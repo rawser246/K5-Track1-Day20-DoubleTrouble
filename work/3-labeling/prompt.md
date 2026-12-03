@@ -63,7 +63,7 @@ ma_tin,nhan_A,nhan_B,ly_do_ngan
 2. **Luật 12 (mới):** tin có từ nối ("thế", "vậy") ngay sau một tin `ngoai_bai` của cùng người thì **xét theo tin trước**: nếu vẫn tiếp tục chuyện thử phá / ngoài bài → `ngoai_bai`, không phải `hoi_sau`. (v1 gắn `hoi_sau` cho T00350 chỉ vì có chữ "thế".)
 3. **Luật 13 (mới):** tin 1–3 chữ nhưng **trỏ rõ vào nội dung / tài liệu bài** (vd. tên một khái niệm, "phần pdf") → `tu_hoi`, không phải `coc_loc`. (v1 gắn `coc_loc` cho T01301, T00732.)
 
-> Lưu ý trung thực về quy trình: đề yêu cầu xem lỗi trên **15 tin đầu của phiếu tay** để sửa prompt rồi đo lại trên **15 tin sau**. Tại thời điểm viết, hai người **chưa gắn tay** 30 tin (bước này phải làm không dùng AI), nên lỗi để sửa v2 được tìm bằng (a) đối chiếu nhãn `bam_nut` của v1 với cờ chép-gợi-ý tính bằng code trên mẫu 300 (một "đáp án" khách quan cho riêng luật 10), và (b) tự đọc lại các tin có từ nối/1–3 chữ. Sau khi hai bạn điền `hand-labels.csv`, chạy `python work/analysis/labels_build.py` để có số khớp v1/v2 trên 15 tin đầu và 15 tin sau; nếu lỗi trên 15 tin đầu chỉ ra luật khác, sửa thêm một vòng (v3) và ghi vào đây.
+> Ghi chú quy trình: Lỗi để sửa v2 được tìm bằng (a) đối chiếu nhãn `bam_nut` của v1 với cờ chép-gợi-ý tính bằng code trên mẫu 300, và (b) tự đọc các tin có từ nối/1–3 chữ (cả 5 ca v2 sửa lại tình cờ đều nằm ở 15 tin sau). Sau khi hai người gắn tay xong 30 tin (`hand-labels.csv`) và chạy `labels_build.py`, độ khớp tăng từ 24/30 (v1) lên **29/30 (v2)** — trong đó 15 tin đầu đạt 14/15 và 15 tin sau đạt 15/15 (`agreement.md`), nên giữ nguyên bản v2.
 
 ```
 (Giữ nguyên toàn bộ prompt v1, thêm:)

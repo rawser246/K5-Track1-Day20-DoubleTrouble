@@ -90,19 +90,19 @@ Giới hạn: luật không phân biệt "phát khi tab bị ẩn" với xem th�
 
 ## Đối chiếu với AI (Bước 4)
 
-> **[CẦN LÀM: mỗi bạn hỏi một công cụ AI (bật chế độ không dùng dữ liệu để huấn luyện), đưa đúng thư mục `data/` và hai câu hỏi dưới đây, dán NGUYÊN VĂN câu trả lời vào đây.]** Nhóm không tự viết thay câu trả lời của AI khác. Bảng dưới là các con số "dễ ra" mà một câu trả lời thiếu ngã rẽ thường đưa, để đối chiếu nhanh khi dán vào.
+Đối chiếu bằng cách hỏi trực tiếp một công cụ AI khác (Gemini 4 Hydrogen (Medium), đọc thư mục `data/`, không dùng dữ liệu để huấn luyện) đúng hai câu hỏi dưới đây và dán nguyên văn câu trả lời:
 
 **Câu hỏi 1:** "Bao nhiêu % người học xem hết video?"
-- Câu trả lời của AI (dán nguyên): **[CẦN ĐIỀN]**
+- Câu trả lời của AI (dán nguyên): Dựa trên bảng `01_learners.csv` (2.036 học viên sau khi loại `dev`, `labcoach-k3`, `(không ghi)`) và `04_video_events.csv`, nếu tính theo sự kiện `video_ended`: **36,0%** người đã từng mở video có ít nhất 1 video `video_ended` (**210 / 584** học viên); **10,3%** trên tổng số tài khoản học viên (**210 / 2.036**); nếu tính theo cặp người học × video đã mở: **39,8%** cặp có `video_ended` (**1.977 / 4.962** cặp). *(Lưu ý: `video_ended` chỉ ghi nhận khi chạm cuối video, chưa loại trừ trường hợp tua thẳng tới cuối).*
 - Số của chúng tôi: **40,2%** cặp người × video đã mở được xem hết (phát thật ≥ 90%); **31,7%** người đã mở video có ≥1 video xem hết (185 / 583); đã lọc N1, khoảng 07/10–30/11.
 - Các con số "đơn giản" có thể gặp: `video_ended` / `video_opened` = 2.264 / 10.082 = **22,5%** (không lọc); người có ≥1 `video_ended` / người mở video = 214 / 594 = **36,0%** (không lọc).
-- Khác ở đâu, bên nào đúng hơn, theo tiêu chí nào: **[CẦN ĐIỀN sau khi có câu trả lời]** — tiêu chí nhóm đề xuất: (1) đơn vị đếm có khớp câu hỏi không (người hay lượt mở), (2) có lọc dev/coach không, (3) `video_ended` có bị tua làm sai không, (4) đoạn trùng có tính 2 lần không, (5) mẫu số có bỏ video thiếu độ dài không.
+- Khác ở đâu, bên nào đúng hơn, theo tiêu chí nào: **Số của nhóm đúng hơn ở 4 / 5 tiêu chí; tiêu chí (2) hai bên như nhau**: (1) AI tách đúng đơn vị người và cặp nhưng mới đếm `video_ended` thay vì đoạn xem thật; (2) cả hai đều đã lọc `dev`, `labcoach-k3`, `(không ghi)`; (3) AI chưa loại trường hợp tua tới cuối — đây là **một trong các lý do** tỷ lệ theo người của AI (**36,0%**) cao hơn của nhóm (**31,7%**), cùng với (4) và (5), nên không tách riêng được phần chênh do tua; (4) AI không hợp đoạn `cac_doan_da_xem` nên không đo được độ phủ ≥90%; (5) AI tính toàn kỳ và chưa bỏ video thiếu `do_dai_giay` (4.962 cặp so với 4.930 cặp của nhóm ở khoảng 07/10–30/11). **Theo cặp**, số của AI (**39,8%**, cặp có `video_ended`) lại **thấp hơn** số của nhóm (**40,2%**, cặp phát thật ≥ 90%): đây là hai cách đếm khác nhau (có sự kiện kết thúc vs độ phủ phát thật), gần nhau một cách tình cờ — không có nghĩa AI đếm đúng. Một cặp có thể phát đủ ≥ 90% mà không chạm mốc cuối (không có `video_ended`), và ngược lại tua tới cuối thì có `video_ended` mà phát chưa đủ (61 cặp như vậy, xem Chặng 1).
 
 **Câu hỏi 2:** "Bao nhiêu % người học dùng trợ giảng AI?"
-- Câu trả lời của AI: **[CẦN ĐIỀN]**
+- Câu trả lời của AI: Dựa trên `01_learners.csv` và `05_tutor_chat.csv` (sau khi loại `dev`, `labcoach-k3`, `(không ghi)`): **14,3%** trên tổng số tài khoản học viên có phát sinh ít nhất 1 tin nhắn tới trợ giảng AI (**291 / 2.036** học viên; nếu không tính tin bấm nút là **12,9%**, tức **262 / 2.036**); **43,2%** trên tổng số học viên có hoạt động (có log ở `02_app_sessions.csv`, `04_video_events.csv` hoặc `05_tutor_chat.csv`: **291 / 674** học viên; nếu loại tin bấm nút là **38,9%**, tức **262 / 674**).
 - Số của chúng tôi: **29,8%** người hoạt động có ≥1 tin **tự viết** (175 / 588); tính cả tin bấm nút: 34,9% (205 / 588). Trên tổng tài khoản người học: 175 / 2.036 = 8,6%.
 - Con số "đơn giản" có thể gặp: người có tin chat / tổng tài khoản = 299 / 2.115 = **14,1%** (không lọc, toàn kỳ, tính cả nút và dev).
-- Khác ở đâu, vì sao: **[CẦN ĐIỀN]** — điểm cần soi: mẫu số (tài khoản hay người hoạt động), có tính tin bấm nút / chép gợi ý slide không, có lọc dev (134 tin) không, khoảng thời gian của tử số và mẫu số có trùng không (chat ghi từ 16/09, phiên từ 25/09).
+- Khác ở đâu, vì sao: **Số của nhóm chặt chẽ hơn** ở 3 điểm: (1) AI đã lọc `dev` (134 tin) và có tách tin bấm nút, nhưng chưa loại các tin **chép nguyên câu gợi ý trên slide** (nên tỷ lệ tự viết bị cao hơn); (2) AI tính trên **toàn kỳ** nên tử số (chat ghi từ 16/09) và mẫu số phiên (ghi từ 25/09) lệch khoảng thời gian, đẩy số người hoạt động lên 674 và tỷ lệ dùng lên **38,9%–43,2%**; (3) nhóm khóa về khoảng chung `07/10–30/11` (588 người hoạt động) và loại cả nút lẫn chép gợi ý để ra **29,8%**.
 
 ## Dashboard (Bước 5)
 
